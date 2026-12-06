@@ -1,5 +1,6 @@
 # CLI Security Log Analyzer
 #### Video Demo: https://youtu.be/OKk3pVooboc
+## GitHub: https://github.com/pmipheta/final_project_CS50P
 #### Description:
 
 A command-line tool that parses simplified authentication logs, detects
