@@ -1,4 +1,6 @@
 # CLI Security Log Analyzer
+#### Video Demo: <PASTE YOUTUBE URL HERE>
+#### Description:
 
 A command-line tool that parses simplified authentication logs, detects
 brute-force attempts and suspicious request paths, scores the overall threat
@@ -86,6 +88,19 @@ Suspicious paths:
 +---------------------+-------------+-------------------------+---------------+
 ```
 
+## Files
+
+- `project.py` — contains `main()` and the five helper functions used to
+  parse logs, detect brute force, detect suspicious paths, score the threat
+  level, and render the report.
+- `test_project.py` — contains 22 pytest tests that exercise the parser, both
+  detectors, the threat-level rules, and the report renderer.
+- `requirements.txt` — lists the third-party packages needed to run the
+  project and its tests.
+- `sample.log` — a synthetic log file used for the demo; it contains normal
+  requests, repeated failed logins, and suspicious paths.
+- `README.md` — this document.
+
 ## Implementation
 
 `project.py` is organized around small, testable functions:
@@ -98,6 +113,21 @@ Suspicious paths:
 | `evaluate_threat_level(bruteforce_ips, suspicious_hits)` | Combine the findings into LOW, MEDIUM, or HIGH. |
 | `render_report(...)` | Build the table report. |
 | `main()` | Read the file, run the analysis, and print the report. |
+
+## Design decisions
+
+- The log format is intentionally simplified so the parser stays small,
+  readable, and easy to test with regular expressions.
+- Brute-force attempts are counted across the whole file rather than within a
+  rolling time window. This keeps the rule easy to explain; the trade-off is
+  documented in the limitations.
+- Each parsed record is stored as a plain dictionary instead of a custom
+  class. This keeps the data easy to inspect, compare in tests, and extend.
+- Suspicious paths use case-insensitive substring matching. It is simple and
+  predictable, although it can produce false positives for unusual paths.
+- The thresholds were chosen so the sample log demonstrates all three threat
+  levels. The brute-force threshold can also be changed by passing a different
+  value to `detect_bruteforce`.
 
 ## Testing
 

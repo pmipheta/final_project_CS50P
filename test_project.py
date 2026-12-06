@@ -6,7 +6,7 @@ from project import (
     render_report,
 )
 
-def test_parse_log_lines_valid():
+def test_parse_log_lines():
     lines = [
         "2026-12-05 01:12:01 192.168.1.10 SUCCESS user=admin path=/dashboard"
     ]
@@ -52,7 +52,7 @@ def test_detect_bruteforce_below_threshold():
     assert detect_bruteforce(records) == {}
 
 
-def test_detect_bruteforce_at_threshold():
+def test_detect_bruteforce():
     lines = [
         f"2026-12-05 00:00:0{i} 45.33.22.11 FAILED user=user path=/login"
         for i in range(5)
@@ -96,7 +96,7 @@ def test_detect_bruteforce_custom_threshold():
     assert detect_bruteforce(records, threshold=3) == {"45.33.22.11": 3}
 
 
-def test_detect_suspicious_paths_default():
+def test_detect_suspicious_paths():
     lines = [
         "2026-12-05 02:00:10 103.21.44.8 SUCCESS user=anonymous path=/.env",
         "2026-12-05 02:00:12 192.168.1.10 SUCCESS user=admin path=/dashboard",
@@ -160,7 +160,7 @@ def test_detect_suspicious_paths_sql_with_spaces():
     assert hits[0]["matched"] == "select * from"
 
 
-def test_evaluate_threat_level_low():
+def test_evaluate_threat_level():
     lines = [
         "2026-12-05 00:00:00 192.168.1.10 SUCCESS user=admin path=/dashboard"
     ]
@@ -215,7 +215,7 @@ def test_evaluate_threat_level_high_hits():
     assert evaluate_threat_level({}, hits) == "HIGH"
 
 
-def test_render_report_contains_summary():
+def test_render_report():
     lines = [
         "2026-12-05 01:13:05 45.33.22.11 FAILED user=root path=/login",
         "2026-12-05 01:13:07 45.33.22.11 FAILED user=admin path=/login",
