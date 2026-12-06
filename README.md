@@ -1,5 +1,5 @@
 # CLI Security Log Analyzer
-#### Video Demo: <PASTE YOUTUBE URL HERE>
+#### Video Demo: https://youtu.be/OKk3pVooboc
 #### Description:
 
 A command-line tool that parses simplified authentication logs, detects
